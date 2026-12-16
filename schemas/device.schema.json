@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oubliq.com/ollin/schemas/device/1.0.json",
+  "title": "Ollin device descriptor",
+  "type": "object",
+  "required": ["schema", "kind", "id", "version", "vendor", "name"],
+  "properties": {
+    "schema": { "const": "ollin-device/1.0" },
+    "kind": { "enum": ["cpu", "module", "vplc", "coupler"] },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$" },
+    "version": { "$ref": "#/$defs/semver" },
+    "vendor": { "type": "string", "minLength": 1 },
+    "vendor_id": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "product_id": { "type": "integer", "minimum": 0, "maximum": 65535 },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "docs": { "type": "string", "format": "uri" },
+    "hardware": {
+      "type": "object",
+      "properties": {
+        "revisions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "compatible_with": { "type": "array", "items": { "type": "string" } },
+    "runtime": {
+      "type": "object",
+      "required": ["engine", "abi"],
+      "properties": {
+        "engine": { "enum": ["wasm"] },
+        "target": { "type": "string" },
+        "abi": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "object",
+      "required": ["areas"],
+      "properties": {
+        "areas": {
+          "type": "object",
+          "required": ["I", "Q", "M"],
+          "properties": {
+            "I": { "type": "integer", "minimum": 0 },
+            "Q": { "type": "integer", "minimum": 0 },
+            "M": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "program_kb": { "type": "integer", "minimum": 1 },
+        "data_kb": { "type": "integer", "minimum": 1 },
+        "retain_bytes": { "type": "integer", "minimum": 0 },
+        "min_cycle_ms": { "type": "number", "exclusiveMinimum": 0 },
+        "max_tasks": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "languages": {
+          "type": "array",
+          "items": { "enum": ["st", "ld", "fbd", "sfc", "c", "rust"] },
+          "uniqueItems": true
+        },
+        "float64": { "enum": ["none", "soft", "hard"] }
+      },
+      "additionalProperties": false
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "enum": ["ethernet", "wifi", "usb", "rs485", "rs232", "can"] },
+          "protocols": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "bus": {
+      "type": "object",
+      "required": ["protocol"],
+      "properties": {
+        "protocol": { "type": "string", "pattern": "^ollinbus/[0-9]+$" },
+        "slots_max": { "type": "integer", "minimum": 1 },
+        "power_budget_mA": { "type": "integer", "minimum": 0 },
+        "current_mA": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "integrated_io": { "$ref": "#/$defs/io_groups" },
+    "io": { "$ref": "#/$defs/io_groups" },
+    "parameters": { "type": "array", "items": { "$ref": "#/$defs/parameter" } },
+    "fallback": {
+      "type": "object",
+      "properties": {
+        "on_bus_loss": { "enum": ["hold_last", "zero", "substitute"] },
+        "watchdog_ms": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "enum": ["cpu", "vplc"] } } },
+      "then": { "required": ["runtime", "resources", "capabilities"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "module" } } },
+      "then": {
+        "required": ["vendor_id", "product_id", "bus", "io"],
+        "not": { "anyOf": [{ "required": ["runtime"] }, { "required": ["integrated_io"] }] }
+      }
+    }
+  ],
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$"
+    },
+    "address": {
+      "type": "string",
+      "pattern": "^[IQM]([0-9]+\\.[0-7]|[BWDL][0-9]+)$"
+    },
+    "io_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["group", "kind", "channels", "data_type", "area"],
+        "properties": {
+          "group": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$" },
+          "kind": {
+            "enum": ["digital_in", "digital_out", "analog_in", "analog_out", "counter", "pwm"]
+          },
+          "channels": { "type": "integer", "minimum": 1 },
+          "data_type": {
+            "enum": ["BOOL", "BYTE", "WORD", "DWORD", "SINT", "INT", "DINT", "USINT", "UINT", "UDINT", "REAL"]
+          },
+          "area": { "enum": ["I", "Q"] },
+          "default_address": { "$ref": "#/$defs/address" },
+          "electrical": { "type": "string" },
+          "pins": {
+            "description": "Board-specific mapping of each channel (informational, used by the firmware port).",
+            "type": "array",
+            "items": { "type": ["string", "integer"] }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "required": ["name", "type", "default"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "label": { "type": "string" },
+        "type": { "enum": ["bool", "int", "real", "enum"] },
+        "values": { "type": "array", "minItems": 1 },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "default": {},
+        "unit": { "type": "string" },
+        "scope": { "enum": ["module", "channel"] }
+      },
+      "additionalProperties": false,
+      "if": { "properties": { "type": { "const": "enum" } } },
+      "then": { "required": ["values"] }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Registro abierto de vendor_id para OllinBus y descriptores.
+# 0x0000 inválido · 0xFFF0–0xFFFF reservados para pruebas y prototipos.
+# Para solicitar un ID, abre un PR agregando una entrada.
+vendors:
+  - { id: 0x0001, name: Oubliq, url: "https://oubliq.com" }

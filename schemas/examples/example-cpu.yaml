@@ -1,0 +1,26 @@
+# Ejemplo genérico de CPU para probar el esquema (vendor_id de prototipo).
+schema: ollin-device/1.0
+kind: cpu
+id: example.cpu-compact
+version: 0.1.0
+vendor: Example
+vendor_id: 0xFFF0
+product_id: 0x0001
+name: "CPU compacta de ejemplo"
+runtime: { engine: wasm, target: esp32s3, abi: ">=1.0 <2.0" }
+resources:
+  areas: { I: 256, Q: 256, M: 4096 }
+  program_kb: 256
+  data_kb: 64
+  retain_bytes: 1024
+  min_cycle_ms: 1
+  max_tasks: 4
+capabilities: { languages: [st, ld, fbd, sfc], float64: soft }
+interfaces:
+  - { type: ethernet, protocols: [ollin-link] }
+  - { type: usb, protocols: [ollin-link] }
+bus: { protocol: ollinbus/1, slots_max: 8, power_budget_mA: 1500 }
+integrated_io:
+  - { group: DI, kind: digital_in, channels: 8, data_type: BOOL, area: I, default_address: I0.0 }
+  - { group: DO, kind: digital_out, channels: 6, data_type: BOOL, area: Q, default_address: Q0.0 }
+  - { group: AI, kind: analog_in, channels: 2, data_type: INT, area: I, default_address: IW64 }
