@@ -1,0 +1,15 @@
+# Ejemplo genérico de módulo para probar el esquema (vendor_id de prototipo).
+schema: ollin-device/1.0
+kind: module
+id: example.do8-relay
+version: 0.1.0
+vendor: Example
+vendor_id: 0xFFF0
+product_id: 0x0102
+name: "DO8 relé de ejemplo"
+bus: { protocol: ollinbus/1, current_mA: 120 }
+io:
+  - { group: DO, kind: digital_out, channels: 8, data_type: BOOL, area: Q }
+parameters:
+  - { name: substitute_value, label: "Valor de sustitución", type: bool, default: false, scope: channel }
+fallback: { on_bus_loss: substitute, watchdog_ms: 50 }

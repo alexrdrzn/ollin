@@ -1,0 +1,25 @@
+# Registro de decisiones
+
+Decisiones de arquitectura tomadas. Cada una indica su estado:
+**Aceptada**, **Provisional** (se confirma con una prueba) o **Reemplazada**.
+
+| # | Decisión | Estado |
+|---|---|---|
+| D01 | El proyecto es open source con doble licencia MIT/Apache-2.0. Se evitan dependencias GPL | Aceptada |
+| D02 | El núcleo (compilador, runtime, simulador, protocolos) se escribe en Rust | Aceptada |
+| D03 | IDE: Tauri 2 + React + TypeScript + Tailwind. Primero escritorio (Windows, Linux, macOS); la web reutiliza el núcleo compilado a WASM y se compila en CI desde el día 1 | Aceptada |
+| D04 | Los programas compilan a **WebAssembly**. Runtime en MCU: wasmi (plan B: WAMR AOT; plan C: backend nativo desde el IR) | Provisional (Prueba A) |
+| D05 | Lenguajes del MVP: LD, FBD, SFC y ST. Después: C y Rust (vía WASM). Python **no** se ejecuta en el PLC; se considera para scripting de pruebas en la plataforma | Aceptada |
+| D06 | Direccionamiento con tags y direcciones estilo `I/Q/M` + `B/W/D` (`M4.3`, `MW20`, `IW64`). Las E/S las define el usuario; el resto se asigna automáticamente, se puede ver y se puede cambiar | Aceptada |
+| D07 | Orden de bytes **big-endian** en las áreas I, Q y M (`MW4` = `MB4` alto, `MB5` bajo) | Aceptada |
+| D08 | El núcleo tiene una sola API, que consumen el IDE, la CLI y el servidor MCP | Aceptada |
+| D09 | Comunicación con el PLC: ollin-link sobre WebSocket (Ethernet/WiFi) y sobre USB-CDC con tramas COBS | Aceptada |
+| D10 | MCU del MVP: ESP32-S3 + W5500 (Ethernet por SPI). Firmware inicial sobre ESP-IDF con `esp-idf-svc` | Aceptada |
+| D11 | Bus de expansión: CAN-FD con protocolo propio **OllinBus**; posición en el rack por línea de habilitación encadenada | Aceptada (detalle en la fase de hardware) |
+| D12 | La HMI es su propio servidor (HMI Runtime) y se conecta 1:1 con cada fuente de datos; cada conexión tiene su propio conjunto de tags | Aceptada |
+| D13 | Los protocolos son drivers autodescriptivos y extensibles; la misma librería la usan la HMI y el vPLC | Aceptada |
+| D14 | vPLC: mismo runtime con wasmtime, como servicio; Linux PREEMPT_RT como plataforma de tiempo real | Aceptada |
+| D15 | Formato de proyecto en texto, apto para Git; los lenguajes gráficos tienen una forma textual canónica | Aceptada |
+| D16 | Nombres: plataforma **Ollin**, IDE **Ollin Studio**, fabricante de referencia **Oubliq** (`vendor_id` 0x0001) | Aceptada |
+| D17 | Las especificaciones se escriben en español; el código y los identificadores, en inglés | Provisional |
+| D18 | Un repositorio por componente: `ollin` (arquitectura y contratos, fuente de verdad), `ollin-studio`, `ollin-link`, `ollin-runtime`, `ollin-plc`, `ollin-module-sdk`. Los contratos entre repositorios se cambian primero en su especificación | Aceptada |
