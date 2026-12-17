@@ -7,7 +7,7 @@ La numeración es **global para todo el ecosistema**: cada especificación vive 
 | 0001 | [Formato de proyecto, tags y direcciones](0001-project-format.md) | `ollin` | Borrador (sin preguntas abiertas) |
 | 0002 | [Descriptores de dispositivo](0002-device-descriptor.md) + [JSON Schema](../../schemas/device.schema.json) | `ollin` | Borrador (sin preguntas abiertas) |
 | 0003 | [ABI programa ↔ runtime](0003-runtime-abi.md) | `ollin` | Borrador |
-| 0004 | [Protocolo ollin-link](https://github.com/alexrdrzn/ollin-link/blob/main/docs/specs/0004-ollin-link.md) | `ollin-link` | Borrador |
+| 0004 | [Protocolo ollin-link](https://github.com/alexrdrzn/ollin-link/blob/main/docs/specs/0004-ollin-link.md) | `ollin-link` | Borrador (sin preguntas abiertas) |
 | 0005 | OllinBus *(reservado)* | `ollin-plc` / `ollin-module-sdk` | Pendiente (fase de hardware) |
 
 ## Pruebas de riesgo
