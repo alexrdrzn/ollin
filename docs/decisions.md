@@ -30,3 +30,4 @@ Decisiones de arquitectura tomadas. Cada una indica su estado:
 | D23 | Puerto TCP por defecto de ollin-link: **7417** (configurable por estación) | Aceptada |
 | D24 | `notify` de ollin-link envía solo los valores que cambiaron (primer envío y resincronización completos, con número de secuencia) desde la v1 | Aceptada |
 | D25 | USB: en el MVP, puerto serie integrado del ESP32-S3 (303A:1001) con sondeo por `hello`; en hardware Oubliq, USB CDC "Ollin PLC" con PID propio bajo el VID de Espressif | Aceptada |
+| D26 | Nombres de paquetes: crates de Rust `ollin` y `ollin-*` en crates.io (`ollin` 0.0.1 publicado como reserva); paquetes JavaScript bajo el scope **`@ollinjs`** en npm, porque `@ollin` y `@oubliq` pertenecen a terceros. `@oubliqmx` queda como reserva defensiva y no se usa para publicar | Aceptada |

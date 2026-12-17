@@ -13,7 +13,8 @@ Fases por hitos, sin fechas. Cada fase busca dejar algo funcionando de punta a p
 - [ ] Revisión y cierre de las preguntas abiertas de 0001–0004
 - [ ] **Prueba A:** wasmi en ESP32-S3 + W5500 (tiempo de ciclo, jitter, memoria) *(en `ollin-plc`)*
 - [ ] **Prueba B:** prototipo del editor LD con edición por teclado
-- [ ] CI por repositorio (escritorio y web en `ollin-studio`), reserva de nombres (crates.io, npm)
+- [x] Reserva de nombres: crate `ollin` en crates.io; scope `@ollinjs` en npm (D26)
+- [ ] CI por repositorio (escritorio y web en `ollin-studio`)
 
 ### Fase 1: "Hola PLC" (corte vertical en ST)
 - Compilador de un subconjunto de ST a WASM, tags, runtime y simulador por CLI
