@@ -7,6 +7,7 @@ vendor: Example
 vendor_id: 0xFFF0
 product_id: 0x0102
 name: "DO8 relé de ejemplo"
+images: { icon: do8.icon.svg, front: do8.front.png }
 bus: { protocol: ollinbus/1, current_mA: 120 }
 io:
   - { group: DO, kind: digital_out, channels: 8, data_type: BOOL, area: Q }
