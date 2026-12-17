@@ -36,6 +36,11 @@ Ollin es una plataforma abierta para programar PLCs: IDE, runtime, simulador, vP
 | `registry/vendors.yaml` | Registro abierto de `vendor_id` |
 | `tools/validate_descriptors.py` | Validador de descriptores (lo usa CI) |
 
+## Nombres de paquetes (D26)
+
+- **Rust (crates.io):** `ollin` y `ollin-*`. El crate `ollin` 0.0.1 está publicado como reserva del nombre.
+- **JavaScript (npm):** scope **`@ollinjs`** (p. ej. `@ollinjs/hmi`). `@ollin` y `@oubliq` pertenecen a terceros; `@oubliqmx` es una reserva defensiva y no se usa.
+
 ## Al trabajar en este repositorio
 
 - **Una especificación nueva:** toma el siguiente número en `docs/specs/README.md` y regístrala ahí en el mismo PR.
