@@ -23,3 +23,7 @@ Decisiones de arquitectura tomadas. Cada una indica su estado:
 | D16 | Nombres: plataforma **Ollin**, IDE **Ollin Studio**, fabricante de referencia **Oubliq** (`vendor_id` 0x0001) | Aceptada |
 | D17 | Las especificaciones se escriben en español; el código y los identificadores, en inglés | Provisional |
 | D18 | Un repositorio por componente: `ollin` (arquitectura y contratos, fuente de verdad), `ollin-studio`, `ollin-link`, `ollin-runtime`, `ollin-plc`, `ollin-module-sdk`. Los contratos entre repositorios se cambian primero en su especificación | Aceptada |
+| D19 | Todo tag global tiene dirección I, Q o M; no hay tags globales "optimizados" en el MVP | Aceptada |
+| D20 | Alineación máxima de 2 bytes (estilo S7): miembros de 16 bits o más en UDTs, y direcciones manuales de W/D/L/STRING/UDT, empiezan en byte par | Aceptada |
+| D21 | Los POU viven en `pous/` con subcarpetas libres del usuario; los nombres son únicos por estación y el tipo de POU va dentro del archivo | Aceptada |
+| D22 | Los descriptores pueden incluir imágenes opcionales (`icon` SVG, `front` SVG/PNG) con rutas relativas; el diagnóstico en descriptores se pospone a OllinBus (0005) | Aceptada |

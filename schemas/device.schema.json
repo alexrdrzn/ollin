@@ -23,6 +23,14 @@
       "additionalProperties": false
     },
     "compatible_with": { "type": "array", "items": { "type": "string" } },
+    "images": {
+      "type": "object",
+      "properties": {
+        "icon": { "type": "string", "pattern": "^(?!.*\\.\\.)[^/\\\\][^:]*\\.svg$" },
+        "front": { "type": "string", "pattern": "^(?!.*\\.\\.)[^/\\\\][^:]*\\.(svg|png)$" }
+      },
+      "additionalProperties": false
+    },
     "runtime": {
       "type": "object",
       "required": ["engine", "abi"],

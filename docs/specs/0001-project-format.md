@@ -1,7 +1,7 @@
 # 0001 · Formato de proyecto, tags y direcciones
 
-- **Estado:** Borrador
-- **Decisiones relacionadas:** D06, D07, D15
+- **Estado:** Borrador (sin preguntas abiertas)
+- **Decisiones relacionadas:** D06, D07, D15, D19, D20, D21
 
 ## 1. Objetivos
 
@@ -23,15 +23,18 @@ mi-proyecto/
 │       ├── tasks.yaml          # tareas y programas asignados
 │       └── pous/               # programas, bloques de función y funciones
 │           ├── Main.st
-│           ├── Arranque.ld.yaml
-│           ├── Mezcla.fbd.yaml
-│           └── Secuencia.sfc.yaml
+│           ├── Secuencia.sfc.yaml
+│           ├── Transportadores/  # subcarpetas libres del usuario
+│           │   └── Arranque.ld.yaml
+│           └── Mezcla/
+│               └── Mezcla.fbd.yaml
 └── .ollin/                     # caché local (no se versiona)
 ```
 
 **Convenciones:**
 - **Extensión = lenguaje:** `.st`, `.ld.yaml`, `.fbd.yaml`, `.sfc.yaml`, `.type.yaml`.
 - **Nombre de archivo = nombre del POU o tipo.** El IDE renombra ambos a la vez.
+- **Subcarpetas de `pous/` (D21):** son libres; el usuario las crea para organizar por área de máquina (como los grupos de otros IDEs). No afectan la compilación: el tipo de POU (programa, FB, función) se declara dentro del archivo, y los nombres de POU son **únicos en toda la estación**, sin importar la subcarpeta. El explorador del IDE puede mostrar los POU por carpeta o agrupados por tipo.
 - **Formato de los YAML:** subconjunto estricto de YAML 1.2 (sin anclas, sin etiquetas, sin conversiones implícitas). El IDE los escribe siempre con el mismo orden de claves e indentación de 2 espacios.
 - **Orden de claves:** las que el IDE no reconoce se conservan al reescribir el archivo.
 
@@ -98,14 +101,14 @@ Todas las áreas I, Q y M son **big-endian**: en `MW4`, `MB4` es el byte alto y 
 
 ### 3.5 Tipos compuestos (UDT y ARRAY)
 
-- Ocupan un **rango contiguo**: `Bomba1 : Motor` → `MB100..MB131`.
+- Ocupan un **rango contiguo**: `Bomba1 : Motor` → `MB100..MB109` (el UDT `Motor` de §8 ocupa 10 bytes).
 - Los miembros se pueden consultar por dirección (el IDE los muestra) y por nombre (`Bomba1.Marcha`).
 - **Disposición de miembros:**
   - Van en orden de declaración.
   - Los BOOL consecutivos se empaquetan en bits del mismo byte.
-  - Los demás miembros se alinean a su tamaño natural, hasta un máximo de 4 bytes.
-  - El tamaño total se redondea al múltiplo de la alineación del tipo.
-  - *Esta regla es provisional; se revisará con la implementación.*
+  - Los miembros de 16 bits o más (WORD, INT, DINT, REAL, STRING, UDT anidados, ARRAY…) empiezan en **byte par** (alineación máxima de 2 bytes, estilo S7; D20).
+  - Un UDT siempre empieza en byte par y su tamaño total se redondea a un número par de bytes.
+  - Ejemplo: `Marcha: BOOL; Falla: BOOL; Velocidad: REAL; Horas: UDINT` → `Marcha` = +0.0, `Falla` = +0.1, `Velocidad` = +2 (relleno en +1), `Horas` = +6; tamaño 10 bytes.
 
 ## 4. Tags
 
@@ -163,7 +166,8 @@ tags:
 ### 4.2 Reglas de asignación (área M)
 
 1. **Estabilidad.** Cuando un tag recibe dirección, esa dirección se escribe en `tags.yaml`. Agregar o borrar otros tags **nunca** mueve direcciones existentes.
-2. **Tags nuevos.** Reciben el primer hueco libre (*first fit*), alineado a su tamaño: un W en byte par, un D o L en múltiplo de 4. Los BOOL ocupan el primer bit libre.
+2. **Tags nuevos.** Reciben el primer hueco libre (*first fit*). Los BOOL ocupan el primer bit libre; un B, cualquier byte; un W, byte par; un D o L, múltiplo de 4 (por legibilidad: `MD0`, `MD4`, `MD8`…).
+   - **Direcciones manuales:** Un W, D, L, STRING o UDT colocado a mano debe empezar en **byte par** (D20); el asignador no impone múltiplo de 4.
 3. **Cambio de tipo.** Si el nuevo tamaño cabe en su lugar, la dirección se conserva. Si no cabe y el tag no tiene `lock`, se reubica y el IDE avisa. Si tiene `lock`, es un error que el usuario debe resolver.
 4. **Solapes.** Que dos tags compartan bytes es **error**, salvo que ambos lo declaren en `overlap`. En ese caso es un aviso informativo.
 5. **Fuera de rango.** Una dirección más allá del tamaño del área, según el descriptor, es un error.
@@ -357,8 +361,12 @@ members:
   - { name: Horas,     type: UDINT }
 ```
 
-## 9. Preguntas abiertas
+## 9. Preguntas resueltas
 
-1. ¿Permitimos tags globales **sin dirección** ("optimizados")? Propuesta: no en el MVP.
-2. Regla de alineación de UDTs (§3.5): ¿máximo 4 o máximo 2, al estilo S7 clásico?
-3. ¿Usamos una sola carpeta `pous/` o la dividimos en `programs/`, `fbs/` y `functions/`?
+| Pregunta | Resolución |
+|---|---|
+| ¿Tags globales sin dirección ("optimizados")? | **No en el MVP** (D19). Todo tag global tiene dirección I, Q o M. El campo `address` podrá volverse opcional en una versión futura del formato sin romper proyectos existentes |
+| Alineación de miembros en UDTs | **Máximo 2 bytes, estilo S7** (D20), ver §3.5 |
+| Organización de los POU | **`pous/` con subcarpetas libres** (D21), ver §2 |
+
+No quedan preguntas abiertas.

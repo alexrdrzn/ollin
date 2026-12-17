@@ -1,6 +1,6 @@
 # 0002 · Descriptores de dispositivo
 
-- **Estado:** Borrador
+- **Estado:** Borrador (sin preguntas abiertas)
 - **Esquema:** [`schemas/device.schema.json`](../../schemas/device.schema.json)
 - **Ejemplos para probar el esquema:** [`schemas/examples/`](../../schemas/examples/)
 - **Descriptores de producto:** viven en el repositorio de cada producto (`ollin-plc/devices/`, `ollin-module-sdk/devices/`, `ollin-runtime/devices/`)
@@ -42,6 +42,18 @@ name: "DI16 24VDC"
 - **Registro de `vendor_id`:** el archivo [`registry/vendors.yaml`](../../registry/vendors.yaml) de este repositorio; se asignan por PR. `0x0000` es inválido, `0x0001` es Oubliq y `0xFFF0`–`0xFFFF` quedan para pruebas y prototipos.
 - **`hardware.revisions`:** lista de revisiones de hardware cubiertas por el descriptor.
 - **`compatible_with`:** IDs de productos que este puede reemplazar (sustitución en la comparación rack ↔ proyecto).
+
+### 3.1 Imágenes (opcional, D22)
+
+```yaml
+images:
+  icon: di16-24v.icon.svg      # catálogo y explorador (cuadrado, SVG)
+  front: di16-24v.front.svg    # vista frontal en el rack (SVG o PNG)
+```
+
+- Rutas **relativas al archivo del descriptor**; los archivos se distribuyen junto a él.
+- `icon` debe ser SVG; `front` puede ser SVG o PNG.
+- Si falta alguna, el IDE dibuja una genérica según `kind` y los grupos de E/S.
 
 ## 4. CPU
 
@@ -127,7 +139,11 @@ En un `vplc`, los `resources` son **valores máximos y por defecto**; el proyect
   - `default_address` dentro del área y del tamaño del CPU;
   - `default` de cada parámetro dentro de `values` o del rango.
 
-## 10. Preguntas abiertas
+## 10. Preguntas resueltas
 
-1. ¿Imágenes y dibujos del dispositivo como archivos junto al YAML (`di16-24v.svg`)? Propuesta: sí, opcional.
-2. ¿Diagnóstico declarado en el descriptor (códigos de error del módulo)? Propuesta: en la fase de hardware.
+| Pregunta | Resolución |
+|---|---|
+| ¿Imágenes del dispositivo junto al YAML? | **Sí, opcionales** (D22), ver §3.1 |
+| ¿Diagnóstico declarado en el descriptor? | **Pospuesto a la fase de hardware**: se definirá junto con OllinBus (0005), porque los códigos de diagnóstico dependen del bus. Se agregará como campo opcional sin romper descriptores existentes |
+
+No quedan preguntas abiertas.
