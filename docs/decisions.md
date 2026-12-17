@@ -27,3 +27,6 @@ Decisiones de arquitectura tomadas. Cada una indica su estado:
 | D20 | Alineación máxima de 2 bytes (estilo S7): miembros de 16 bits o más en UDTs, y direcciones manuales de W/D/L/STRING/UDT, empiezan en byte par | Aceptada |
 | D21 | Los POU viven en `pous/` con subcarpetas libres del usuario; los nombres son únicos por estación y el tipo de POU va dentro del archivo | Aceptada |
 | D22 | Los descriptores pueden incluir imágenes opcionales (`icon` SVG, `front` SVG/PNG) con rutas relativas; el diagnóstico en descriptores se pospone a OllinBus (0005) | Aceptada |
+| D23 | Puerto TCP por defecto de ollin-link: **7417** (configurable por estación) | Aceptada |
+| D24 | `notify` de ollin-link envía solo los valores que cambiaron (primer envío y resincronización completos, con número de secuencia) desde la v1 | Aceptada |
+| D25 | USB: en el MVP, puerto serie integrado del ESP32-S3 (303A:1001) con sondeo por `hello`; en hardware Oubliq, USB CDC "Ollin PLC" con PID propio bajo el VID de Espressif | Aceptada |
